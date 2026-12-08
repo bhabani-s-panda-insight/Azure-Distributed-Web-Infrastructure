@@ -65,7 +65,7 @@ vms = {
 }
 
 admin_username  = "azureadmin"
-public_key_path = "~/.ssh/azure_lab.pub"
+public_key_path = "./keys/azure_lab.pub"
 
 
 pip_name = "lb-prac-pip"
