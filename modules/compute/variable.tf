@@ -33,3 +33,7 @@ variable "admin_username" {
 variable "public_key_path" {
   type = string
 }
+
+variable "backend_pool_id" {
+  type = string
+}
