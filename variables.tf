@@ -36,3 +36,20 @@ variable "nsgs" {
     }))
   }))
 }
+
+# VM Details
+variable "vms" {
+  type = map(object({
+    vm_name    = string
+    vm_size    = string
+    subnet_key = string
+  }))
+}
+
+variable "admin_username" {
+  type = string
+}
+
+variable "public_key_path" {
+  type = string
+}
