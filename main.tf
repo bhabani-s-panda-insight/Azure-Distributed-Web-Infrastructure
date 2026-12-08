@@ -18,3 +18,17 @@ module "network" {
 
   nsgs = var.nsgs
 }
+
+
+module "compute" {
+  source = "./modules/compute"
+
+  rg_name     = module.base.resource_group_details.name
+  rg_location = module.base.resource_group_details.location
+  rg_id       = module.base.resource_group_details.id
+
+  vms             = var.vms
+  admin_username  = var.admin_username
+  public_key_path = var.public_key_path
+  subnet_ids      = module.network.subnet_ids
+}
