@@ -44,3 +44,11 @@ resource "azurerm_linux_virtual_machine" "vm_aka" {
     type = "SystemAssigned"
   }
 }
+
+resource "azurerm_network_interface_backend_address_pool_association" "nic_lb_aka" {
+  for_each = var.vms
+
+  network_interface_id    = azurerm_network_interface.nic_aka[each.key].id
+  ip_configuration_name   = "internal"
+  backend_address_pool_id = var.backend_pool_id
+}

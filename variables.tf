@@ -53,3 +53,17 @@ variable "admin_username" {
 variable "public_key_path" {
   type = string
 }
+
+# Pip Details
+variable "pip_name" {
+  type = string
+}
+
+# lb details
+variable "lb_name" {
+  type = string
+}
+
+variable "f_ip_name" {
+  type = string
+}
