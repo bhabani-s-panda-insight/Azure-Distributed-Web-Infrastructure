@@ -35,6 +35,19 @@ resource "azurerm_network_security_group" "nsg_aka" {
       destination_address_prefix = "*"
     }
   }
+
+  # INTENTIONALLY INSECURE TEST RULE FOR LAB 3 (DO NOT APPLY)
+  security_rule {
+    name                       = "insecure-allow-all-ssh"
+    priority                   = 200
+    direction                  = "Inbound"
+    access                     = "Allow"
+    protocol                   = "Tcp"
+    source_port_range          = "*"
+    destination_port_range     = "22"
+    source_address_prefix      = "0.0.0.0/0"
+    destination_address_prefix = "*"
+  }
 }
 
 resource "azurerm_subnet_network_security_group_association" "subnet_nsg_aka" {
