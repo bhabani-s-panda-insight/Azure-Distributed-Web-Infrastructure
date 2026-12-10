@@ -29,7 +29,10 @@ jobs:
         run: terraform validate
 
       - name: Display Required Providers
-        run: terraform providers
+        run: |
+          mv backend.tf backend.tf.bak
+          trap 'mv backend.tf.bak backend.tf' EXIT
+          terraform providers
 
       - name: Inspect Lockfile Provider Versions
         run: grep -E 'provider |version |constraints ' .terraform.lock.hcl || true
