@@ -1,0 +1,38 @@
+name: Terraform Dependency Review
+
+on:
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dependency-review:
+    name: Terraform Provider & Lockfile Review
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "1.17.2"
+
+      - name: Initialize Providers (Backend Disabled, Lockfile Read-Only)
+        run: terraform init -backend=false -lockfile=readonly
+
+      - name: Validate Terraform Configuration
+        run: terraform validate
+
+      - name: Display Required Providers
+        run: |
+          mv backend.tf backend.tf.bak
+          trap 'mv backend.tf.bak backend.tf' EXIT
+          terraform providers
+
+      - name: Inspect Lockfile Provider Versions
+        run: grep -E 'provider |version |constraints ' .terraform.lock.hcl || true
