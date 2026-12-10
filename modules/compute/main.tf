@@ -14,11 +14,12 @@ resource "azurerm_network_interface" "nic_aka" {
 resource "azurerm_linux_virtual_machine" "vm_aka" {
   for_each = var.vms
 
-  name                = each.value.vm_name
-  resource_group_name = var.rg_name
-  location            = var.rg_location
-  size                = each.value.vm_size
-  admin_username      = var.admin_username
+  name                       = each.value.vm_name
+  resource_group_name        = var.rg_name
+  location                   = var.rg_location
+  size                       = each.value.vm_size
+  admin_username             = var.admin_username
+  allow_extension_operations = false
   network_interface_ids = [
     azurerm_network_interface.nic_aka[each.key].id
   ]
