@@ -1,6 +1,6 @@
 # Azure Distributed Web Infrastructure
 
-This Terraform project provisions a load-balanced Linux web infrastructure on Microsoft Azure in the Central US region using the AzureRM provider (`~> 5.16.0`). It uses an Azure Storage backend for remote state management with Azure AD authentication.
+add a structure to the file.```
 
 The infrastructure is organized into four reusable local Terraform modules, orchestrated through the root configuration:
 
