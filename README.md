@@ -1,3 +1,12 @@
-# Azure-Distributed-Web-Infrastructure
+# Azure Distributed Web Infrastructure
 
-This Terraform configuration provisions a load-balanced Linux web tier in Microsoft Azure (Central US) using the azurerm provider (~> 5.16.0) with remote state stored in an Azure Storage backend via Azure AD authentication. It is organized into four local modules orchestrated from the root configuration: a base module that creates the resource group (lb-prac-rg); a network module that deploys a virtual network (10.0.0.0/16), a web subnet (10.0.1.0/24), and an associated network security group allowing inbound HTTP (port 80), restricted SSH (port 22), and Azure Load Balancer health probes; a load balancer module that provisions a static public IP, an Azure Load Balancer with a backend address pool, a TCP port 80 health probe, and an HTTP load-balancing rule; and a compute module that deploys four Ubuntu 22.04 LTS virtual machines (Standard_B2als_v2) with SSH key authentication, system-assigned managed identities, and network interfaces attached to the load balancer's backend pool.
+This Terraform project provisions a load-balanced Linux web infrastructure on Microsoft Azure in the Central US region using the AzureRM provider (`~> 5.16.0`). It uses an Azure Storage backend for remote state management with Azure AD authentication.
+
+The infrastructure is organized into four reusable local Terraform modules, orchestrated through the root configuration:
+
+- **Base Module:** Creates the Azure Resource Group (`lb-prac-rg`).
+- **Network Module:** Provisions a Virtual Network (`10.0.0.0/16`), a web subnet (`10.0.1.0/24`), and an associated Network Security Group (NSG) with inbound rules for HTTP (port 80), restricted SSH (port 22), and Azure Load Balancer health probes.
+- **Load Balancer Module:** Deploys a static public IP address and an Azure Load Balancer with a backend address pool, a TCP health probe on port 80, and an HTTP load-balancing rule.
+- **Compute Module:** Deploys four Ubuntu 22.04 LTS virtual machines using the `Standard_B2als_v2` VM size. The VMs use SSH key-based authentication, system-assigned managed identities, and network interfaces connected to the Load Balancer's backend address pool.
+
+The architecture provides a modular, scalable, and highly available foundation for hosting web workloads, with incoming traffic distributed across the four virtual machines through Azure Load Balancer.
