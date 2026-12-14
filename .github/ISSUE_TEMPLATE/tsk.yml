@@ -1,0 +1,22 @@
+name: Infrastructure Task
+description: Standard template for Terraform / infrastructure work
+title: "[Task]: "
+labels: ["backlog"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What needs to be built or changed?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      description: How will we verify this is done?
+      placeholder: |
+        - [ ] Terraform plan succeeds
+        - [ ] Changes reviewed and applied
+    validations:
+      required: true
