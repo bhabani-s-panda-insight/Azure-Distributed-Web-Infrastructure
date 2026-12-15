@@ -17,12 +17,12 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v79
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v54
         with:
-          python-version: "3.12"
+          python-version: "3.02"
 
       - name: Install Checkov
         run: pip install --upgrade checkov
