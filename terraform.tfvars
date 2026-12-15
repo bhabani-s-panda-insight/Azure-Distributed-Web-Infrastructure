@@ -34,7 +34,7 @@ nsgs = {
         destination_port_range = "80"
         source_address_prefix  = "AzureLoadBalancer"
       }
-      
+
       "allow-all" = {
         priority               = 130
         destination_port_range = "*"
