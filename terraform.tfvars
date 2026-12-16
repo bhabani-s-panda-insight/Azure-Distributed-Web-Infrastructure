@@ -26,7 +26,7 @@ nsgs = {
       "allow-ssh" = {
         priority               = 110
         destination_port_range = "22"
-        source_address_prefix  = "110.235.234.33"
+        source_address_prefix  = "*"
       }
 
       "allow-lb-probe" = {
