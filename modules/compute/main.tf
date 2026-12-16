@@ -19,7 +19,7 @@ resource "azurerm_linux_virtual_machine" "vm_aka" {
   location                   = var.rg_location
   size                       = each.value.vm_size
   admin_username             = var.admin_username
-  allow_extension_operations = false
+  allow_extension_operations = true
   network_interface_ids = [
     azurerm_network_interface.nic_aka[each.key].id
   ]
